@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Cumpleaños Mi Amor 🎉</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: url('min3.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      color: #fff;
+      overflow-y: auto;
+      height: 100vh;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 0;
+    }
+
+    .centered {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+    }
+
+    #startBtn, #sorpresaBtn {
+      padding: 15px 30px;
+      font-size: 1.5em;
+      border: none;
+      background-color: #ff6f91;
+      color: white;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    #startBtn:hover, #sorpresaBtn:hover {
+      background-color: #ff3c6f;
+    }
+
+    #anio {
+      font-size: 3em;
+      opacity: 0;
+      transition: opacity 0.7s;
+      z-index: 2;
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* ✅ Contenido oculto y con fade-in */
+    #contenido {
+      display: none;
+      opacity: 0;
+      padding: 50px 20px;
+      text-align: center;
+      z-index: 2;
+      position: relative;
+      min-height: 100vh;
+      transition: opacity 2s ease;
+    }
+
+    #contenido.visible {
+      display: block;
+      opacity: 1;
+    }
+
+    h1 {
+      font-size: 3em;
+      text-shadow: 2px 2px 6px #000;
+    }
+
+    p {
+      font-size: 1.5em;
+      margin-top: 15px;
+      text-shadow: 1px 1px 4px #000;
+    }
+
+    .heart {
+      font-size: 3em;
+      color: red;
+      animation: heartbeat 1s infinite;
+      margin-top: 20px;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    .message-box {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 20px;
+      margin-top: 30px;
+      margin-bottom: 60px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    #sorpresa {
+      display: none;
+      font-size: 1.4em;
+      margin-top: 20px;
+    }
+
+    .balloon {
+      position: absolute;
+      width: 40px;
+      height: 60px;
+      background: #ff6f91;
+      border-radius: 50%;
+      animation: floatUp 4s linear;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+    }
+
+    .heart-float {
+      position: absolute;
+      font-size: 30px;
+      color: #ff4d6d;
+      animation: floatHeart 4s linear;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .imagen-min4 {
+      width: 80%;
+      max-width: 800px;
+      height: auto;
+      margin: 30px auto;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.7);
+      z-index: 2;
+      position: relative;
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body onclick="crearGlobo(event)">
+
+  <audio id="introAudio" src="cump.mp3" preload="auto"></audio>
+  <audio id="cumpleAudio" src="cumple.mp3" preload="auto"></audio>
+
+  <div id="inicio" class="centered">
+    <button id="startBtn" onclick="iniciar()">Presiona para comenzar</button>
+  </div>
+
+  <div id="anio"></div>
+
+  <div id="contenido">
+    <h1>🎉 ¡Feliz Cumpleaños, Mi Amor! 🎂</h1>
+    <div class="heart">❤️</div>
+
+    <div class="message-box">
+      <p>Hoy no solo celebramos el día en que llegaste al mundo, sino también el privilegio de poder compartirlo contigo.</p>
+      <p>Han pasado 2 años desde que nuestros caminos se unieron, y cada día contigo ha sido un regalo que valoro con todo mi corazón.</p>
+      <p>Tu sonrisa ilumina incluso mis días más oscuros, y tu amor me da fuerzas que jamás imaginé tener.</p>
+      <p>Gracias por ser mi compañera, mi confidente, mi inspiración... mi todo. 💖</p>
+      <p>En tu cumpleaños, solo quiero recordarte lo maravillosa que eres, lo feliz que me haces, y lo profundamente que te amo.</p>
+      <p>Que la vida te regale tanto amor y felicidad como tú me das a mí cada día.</p>
+      <p>Hoy, más que nunca, quiero que sepas que estoy orgulloso de ti, de tu crecimiento, de tu luz, y de la mujer increíble en la que te has convertido.</p>
+      <p>¡Feliz cumpleaños, mi amor! 🎂✨</p>
+
+      <button id="sorpresaBtn" onclick="mostrarSorpresa()">Haz clic aquí</button>
+      <p id="sorpresa">🎁 Sorpresa: Esta página fue creada solo para ti, mi reina 👑</p>
+    </div>
+
+    <img src="min4.jpg" alt="Nosotros" class="imagen-min4">
+  </div>
+
+  <script>
+    let anio = 1;
+    const totalAnios = 18;
+    const introAudio = document.getElementById('introAudio');
+    const cumpleAudio = document.getElementById('cumpleAudio');
+
+    function iniciar() {
+      document.getElementById('inicio').style.display = 'none';
+      introAudio.currentTime = 0;
+      introAudio.play().catch(err => console.error("Error reproduciendo intro:", err));
+      mostrarAnios();
+    }
+
+    function mostrarAnios() {
+      const anioDiv = document.getElementById('anio');
+      anioDiv.style.opacity = 1;
+      anioDiv.innerText = `${anio} año${anio > 1 ? 's' : ''}...`;
+
+      if (anio < totalAnios) {
+        anio++;
+        setTimeout(() => {
+          anioDiv.style.opacity = 0;
+          setTimeout(mostrarAnios, 500);
+        }, 800);
+      } else {
+        setTimeout(() => {
+          anioDiv.innerText = "¡18 años!";
+          explosionGlobos();
+
+          // detener intro y arrancar canción cumple
+          introAudio.pause();
+          introAudio.currentTime = 0;
+          cumpleAudio.currentTime = 0;
+          cumpleAudio.play().catch(err => console.error("Error reproduciendo cumple:", err));
+        }, 1000);
+
+        setTimeout(() => {
+          anioDiv.style.display = 'none';
+          const contenido = document.getElementById('contenido');
+          contenido.classList.add('visible'); // ✅ fade-in suave
+        }, 3000);
+      }
+    }
+
+    function mostrarSorpresa() {
+      document.getElementById('sorpresa').style.display = 'block';
+    }
+
+    function crearGlobo(e) {
+      const globo = document.createElement('div');
+      globo.classList.add('balloon');
+      const colors = ['#ff6f91', '#ff9671', '#ffc75f', '#f9f871', '#b39cd0'];
+      globo.style.background = colors[Math.floor(Math.random() * colors.length)];
+      globo.style.left = `${e.clientX - 20}px`;
+      globo.style.top = `${e.clientY - 60}px`;
+      document.body.appendChild(globo);
+
+      setTimeout(() => globo.remove(), 4000);
+
+      const heart = document.createElement('div');
+      heart.classList.add('heart-float');
+      heart.innerText = '❤️';
+      heart.style.left = `${e.clientX - 10}px`;
+      heart.style.top = `${e.clientY - 40}px`;
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 4000);
+    }
+
+    function explosionGlobos() {
+      for (let i = 0; i < 50; i++) {
+        const globo = document.createElement('div');
+        globo.classList.add('balloon');
+        const colors = ['#ff6f91', '#ff9671', '#ffc75f', '#f9f871', '#b39cd0'];
+        globo.style.background = colors[Math.floor(Math.random() * colors.length)];
+        globo.style.left = `${Math.random() * window.innerWidth}px`;
+        globo.style.top = `${window.innerHeight}px`;
+        document.body.appendChild(globo);
+
+        setTimeout(() => globo.remove(), 4000);
+
+        const heart = document.createElement('div');
+        heart.classList.add('heart-float');
+        heart.innerText = '❤️';
+        heart.style.left = `${Math.random() * window.innerWidth}px`;
+        heart.style.top = `${window.innerHeight}px`;
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4000);
+      }
+    }
+  </script>
+</body>
+</html>
